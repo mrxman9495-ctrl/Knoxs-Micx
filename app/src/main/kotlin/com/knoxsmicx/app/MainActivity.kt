@@ -301,6 +301,17 @@ class MainActivity : Activity() {
                 }
                 BoardService.refresh(this)
             },
+            switchRow("Auto launch with game", "Start mixer and floating panel when selected Free Fire opens (Accessibility required)", Prefs.autoLaunch(this)) { on ->
+                Prefs.setAutoLaunch(this, on)
+                if (on) {
+                    if (!Settings.canDrawOverlays(this)) {
+                        toast("Allow Display over other apps for Knox MicX first")
+                        startActivity(Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, Uri.parse("package:$packageName")))
+                    }
+                    toast("Enable Knox MicX Game Auto Launch in Accessibility settings. Shizuku must be running and authorized.")
+                    startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS))
+                }
+            },
             switchRow("Quick buttons", "Your ★ favourites (up to 6) under the bubble", Prefs.quickSlots(this)) { on ->
                 Prefs.setQuickSlots(this, on); BoardService.refresh(this)
             },
