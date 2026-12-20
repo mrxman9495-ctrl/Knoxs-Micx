@@ -203,10 +203,10 @@ class MainActivity : Activity() {
                     orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL
                     addView(FrameLayout(this@MainActivity).apply {
                         background = GradientDrawable(GradientDrawable.Orientation.TL_BR, intArrayOf(Ui.ACCENT1, Ui.ACCENT2)).apply { shape = GradientDrawable.OVAL }
-                        addView(Ui.label(this@MainActivity, "KX", 15f, Color.WHITE, true).apply {
-                            gravity = Gravity.CENTER
-                            typeface = android.graphics.Typeface.create("monospace", android.graphics.Typeface.BOLD)
-                        }, FrameLayout.LayoutParams(dp(30), dp(24), Gravity.CENTER))
+                        addView(ImageView(this@MainActivity).apply {
+                            setImageResource(R.drawable.ic_knox_mark)
+                            scaleType = ImageView.ScaleType.FIT_CENTER
+                        }, FrameLayout.LayoutParams(dp(29), dp(29), Gravity.CENTER))
                     }, LinearLayout.LayoutParams(dp(36), dp(36)).apply { marginEnd = dp(10) })
                     addView(Ui.label(this@MainActivity, "KNOX'S MIC'X", 23f, Ui.TEXT, true).apply {
                         letterSpacing = 0.055f
@@ -340,7 +340,7 @@ class MainActivity : Activity() {
         content.addView(soundGrid, lpMW(8))
 
         setContentView(ScrollView(this).apply {
-            setBackgroundColor(Ui.BG); fitsSystemWindows = true; overScrollMode = View.OVER_SCROLL_NEVER
+            background = Ui.GridBackground(this@MainActivity); fitsSystemWindows = true; overScrollMode = View.OVER_SCROLL_NEVER
             addView(content)
         })
 
