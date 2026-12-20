@@ -114,7 +114,7 @@ object Ui {
                 gravity = Gravity.CENTER
                 maxLines = 2
                 ellipsize = android.text.TextUtils.TruncateAt.END
-                setShadowLayer(dp(ctx, 3f), 0f, dp(ctx, 1f), 0x99000000)
+                setShadowLayer(dp(ctx, 3f), 0f, dp(ctx, 1f), 0x99000000.toInt())
             }
             addView(title, LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.MATCH_PARENT).apply {
                 val p = dpi(ctx, 8f)
