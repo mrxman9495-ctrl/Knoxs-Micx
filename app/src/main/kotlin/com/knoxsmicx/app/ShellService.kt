@@ -37,7 +37,7 @@ import java.util.Random
 class ShellService(base: Context) : Binder() {
 
     companion object {
-        const val TAG = "MemeMicShell"
+        const val TAG = "KnoxsMicXShell"
         const val SR = 48000
         const val FRAME = SR / 50                 // 20 ms
         const val TX_START = FIRST_CALL_TRANSACTION + 1
@@ -212,7 +212,7 @@ class ShellService(base: Context) : Binder() {
             if (rec == null) Log.w(TAG, "real mic unavailable: memes only")
             targetUid = uid
             running = true
-            worker = Thread(::loop, "mememic-mixer").apply { isDaemon = true; priority = Thread.MAX_PRIORITY; start() }
+            worker = Thread(::loop, "knoxsmicx-mixer").apply { isDaemon = true; priority = Thread.MAX_PRIORITY; start() }
             return null
         } catch (t: Throwable) {
             Log.e(TAG, "start failed", t)
