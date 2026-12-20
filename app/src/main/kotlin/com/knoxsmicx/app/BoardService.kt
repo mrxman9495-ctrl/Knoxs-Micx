@@ -135,8 +135,8 @@ class BoardService : Service() {
         if (!Prefs.overlay(this) || !Settings.canDrawOverlays(this)) return
         val win = android.widget.FrameLayout(this)
         val core = android.widget.FrameLayout(this).apply {
-            background = GradientDrawable(GradientDrawable.Orientation.TL_BR, intArrayOf(Ui.ACCENT1, Ui.ACCENT2)).apply {
-                shape = GradientDrawable.OVAL; setStroke(dp(2), 0x55FFFFFF)
+            background = GradientDrawable().apply {
+                shape = GradientDrawable.OVAL; setColor(0xFF06150F.toInt()); setStroke(dp(2), Ui.GREEN)
             }
             elevation = dp(6).toFloat()
             addView(android.widget.ImageView(this@BoardService).apply {
@@ -269,7 +269,7 @@ class BoardService : Service() {
         // Panel size setting: Small / Medium / Large
         val k = scale()
         fun sdp(v: Int) = dp((v * k).toInt())
-        val panelW = sdp(190); val rowH = sdp(38); val gap = sdp(5); val pad = sdp(7); val headH = sdp(28)
+        val panelW = sdp(212); val rowH = sdp(38); val gap = sdp(5); val pad = sdp(7); val headH = sdp(28)
         val rightRoom = screenW - (blp.x + dp(BUBBLE_WIN))
         val leftRoom = blp.x
         val onRight = rightRoom >= leftRoom
@@ -280,9 +280,9 @@ class BoardService : Service() {
         header.addView(dot, LinearLayout.LayoutParams(sdp(7), sdp(7)).apply { marginStart = sdp(3); marginEnd = sdp(5) })
         Ui.pulse(dot)
         // LIVE keeps its natural width; the hint takes what's left and never wraps
-        header.addView(Ui.label(this, "KX  •  LIVE", 9.5f * k, Ui.ACCENT2, true).apply { maxLines = 1 },
+        header.addView(Ui.label(this, "KNOX  //  LIVE UPLINK", 9.5f * k, Ui.ACCENT2, true).apply { maxLines = 1 },
             LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT).apply { marginEnd = sdp(6) })
-        header.addView(Ui.label(this, "> HOLD TO STOP", 8.5f * k, Ui.MUTED).apply {
+        header.addView(Ui.label(this, "> TAP SOUND TO TRANSMIT", 8.5f * k, Ui.MUTED).apply {
             maxLines = 1; ellipsize = android.text.TextUtils.TruncateAt.END
         }, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f))
         val close = Ui.label(this, "✕", 11f * k, Color.WHITE, true).apply {
