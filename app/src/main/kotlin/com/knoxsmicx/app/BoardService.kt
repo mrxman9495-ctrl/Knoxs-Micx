@@ -169,12 +169,32 @@ class BoardService : Service() {
     }
 
     /** One tap on a meme: play it, or stop it if it's already playing. Shared by the panel and quick buttons. */
+    /** Only one sound may be active across the floating panel and quick buttons. */
+    private var activeSoundId: String? = null
+
     private fun fire(s: SoundStore.Sound, r: Ui.Row) {
-        if (r.isPlaying) { r.stop(); Engine.stopSound(s.id); return }
+        if (activeSoundId == s.id && r.isPlaying) {
+            Engine.stopSound(s.id)
+            rows.forEach { it.stop() }
+            quickRows.forEach { it.stop() }
+            activeSoundId = null
+            return
+        }
+
+        // Switching clips always turns the previous clip OFF before the new one starts.
+        rows.forEach { it.stop() }
+        quickRows.forEach { it.stop() }
+        activeSoundId = s.id
         val ms = SoundStore.durationMs(this, s)
         Engine.play(this, s) { err ->
-            if (err != null) Toast.makeText(this, err, Toast.LENGTH_SHORT).show()
-            else { r.playing(ms); markPlaying(ms) }
+            if (activeSoundId != s.id) return@play
+            if (err != null) {
+                activeSoundId = null
+                Toast.makeText(this, err, Toast.LENGTH_SHORT).show()
+            } else {
+                r.playing(ms)
+                markPlaying(ms)
+            }
         }
     }
 
