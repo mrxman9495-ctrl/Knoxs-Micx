@@ -27,7 +27,7 @@ import android.widget.Toast
 import kotlin.math.abs
 
 /**
- * Foreground service: keeps MemeMic's process (and so the Shizuku shell service) alive while
+ * Foreground service: keeps Knox's Mic'X's process (and so the Shizuku shell service) alive while
  * you're in the game, and shows the floating meme buttons.
  */
 class BoardService : Service() {
@@ -64,7 +64,7 @@ class BoardService : Service() {
         return START_NOT_STICKY
     }
 
-    /** Rotation (e.g. MemeMic's portrait screen -> landscape game): rebuild so sizes and positions fit */
+    /** Rotation (e.g. Knox's Mic'X's portrait screen -> landscape game): rebuild so sizes and positions fit */
     override fun onConfigurationChanged(newConfig: android.content.res.Configuration) {
         super.onConfigurationChanged(newConfig)
         if (overlay == null) return
@@ -87,7 +87,7 @@ class BoardService : Service() {
         val target = Prefs.targetLabel(this)
         val n = Notification.Builder(this, CH)
             .setSmallIcon(R.drawable.ic_launcher)
-            .setContentTitle("MemeMic is live")
+            .setContentTitle("Knox's Mic'X is live")
             .setContentText("Sending your mic + memes to $target")
             .setContentIntent(open)
             .setOngoing(true)
@@ -139,7 +139,7 @@ class BoardService : Service() {
                 shape = GradientDrawable.OVAL; setStroke(dp(2), 0x55FFFFFF)
             }
             elevation = dp(6).toFloat()
-            addView(Ui.MicIcon(this@BoardService), android.widget.FrameLayout.LayoutParams(dp(30), dp(30), Gravity.CENTER))
+            addView(Ui.label(this@BoardService, "KX", 18f, Color.WHITE, true).apply { gravity = Gravity.CENTER; typeface = android.graphics.Typeface.create("monospace", android.graphics.Typeface.BOLD) }, android.widget.FrameLayout.LayoutParams(dp(30), dp(30), Gravity.CENTER))
             alpha = 0.9f
         }
         win.addView(core, android.widget.FrameLayout.LayoutParams(dp(BUBBLE), dp(BUBBLE), Gravity.CENTER))
@@ -266,7 +266,7 @@ class BoardService : Service() {
         // Panel size setting: Small / Medium / Large
         val k = scale()
         fun sdp(v: Int) = dp((v * k).toInt())
-        val panelW = sdp(178); val rowH = sdp(38); val gap = sdp(5); val pad = sdp(7); val headH = sdp(28)
+        val panelW = sdp(190); val rowH = sdp(38); val gap = sdp(5); val pad = sdp(7); val headH = sdp(28)
         val rightRoom = screenW - (blp.x + dp(BUBBLE_WIN))
         val leftRoom = blp.x
         val onRight = rightRoom >= leftRoom
@@ -277,9 +277,9 @@ class BoardService : Service() {
         header.addView(dot, LinearLayout.LayoutParams(sdp(7), sdp(7)).apply { marginStart = sdp(3); marginEnd = sdp(5) })
         Ui.pulse(dot)
         // LIVE keeps its natural width; the hint takes what's left and never wraps
-        header.addView(Ui.label(this, "LIVE", 10f * k, Ui.GREEN, true).apply { maxLines = 1 },
+        header.addView(Ui.label(this, "KX  •  LIVE", 9.5f * k, Ui.ACCENT2, true).apply { maxLines = 1 },
             LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT).apply { marginEnd = sdp(6) })
-        header.addView(Ui.label(this, "hold bubble to stop", 8.5f * k, Ui.MUTED).apply {
+        header.addView(Ui.label(this, "> HOLD TO STOP", 8.5f * k, Ui.MUTED).apply {
             maxLines = 1; ellipsize = android.text.TextUtils.TruncateAt.END
         }, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f))
         val close = Ui.label(this, "✕", 11f * k, Color.WHITE, true).apply {
@@ -301,7 +301,7 @@ class BoardService : Service() {
 
         // the list: one row per meme; tap = play, tap a playing row = stop it
         val list = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
-        if (sounds.isEmpty()) list.addView(Ui.label(this, "No memes yet.\nAdd some in MemeMic.", 11.5f * k, Ui.MUTED).apply {
+        if (sounds.isEmpty()) list.addView(Ui.label(this, "No memes yet.\nAdd some in Knox's Mic'X.", 11.5f * k, Ui.MUTED).apply {
             gravity = Gravity.CENTER; setPadding(0, sdp(10), 0, sdp(10))
         })
         for (s in sounds) {
@@ -319,7 +319,7 @@ class BoardService : Service() {
         val panel = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             setPadding(pad, pad, pad, pad)
-            background = Ui.rounded(0xE6121419.toInt(), sdp(16).toFloat(), 0x26FFFFFF, dp(1))
+            background = Ui.rounded(0xF507101D.toInt(), sdp(16).toFloat(), 0xAA00BFFF.toInt(), dp(1))
             addView(header, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, headH))
             addView(ScrollView(this@BoardService).apply {
                 addView(list); isVerticalFadingEdgeEnabled = true; setFadingEdgeLength(sdp(18))
