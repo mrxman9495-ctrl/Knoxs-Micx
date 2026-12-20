@@ -71,7 +71,7 @@ object Engine {
         if (binder?.pingBinder() == true) { io.execute { then(null) }; return }
         when (shizukuState()) {
             ShizukuState.NOT_RUNNING -> { io.execute { then("Shizuku is not running. Open the Shizuku app and start it.") }; return }
-            ShizukuState.NO_PERMISSION -> { io.execute { then("MemeMic doesn't have Shizuku permission yet.") }; return }
+            ShizukuState.NO_PERMISSION -> { io.execute { then("Knox's Mic'X doesn't have Shizuku permission yet.") }; return }
             else -> {}
         }
         val first = synchronized(waiting) { waiting += then; waiting.size == 1 }
