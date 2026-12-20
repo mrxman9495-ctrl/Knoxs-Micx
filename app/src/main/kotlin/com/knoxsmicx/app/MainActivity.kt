@@ -203,11 +203,20 @@ class MainActivity : Activity() {
                     orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL
                     addView(FrameLayout(this@MainActivity).apply {
                         background = GradientDrawable(GradientDrawable.Orientation.TL_BR, intArrayOf(Ui.ACCENT1, Ui.ACCENT2)).apply { shape = GradientDrawable.OVAL }
-                        addView(Ui.MicIcon(this@MainActivity), FrameLayout.LayoutParams(dp(22), dp(22), Gravity.CENTER))
+                        addView(Ui.label(this@MainActivity, "KX", 15f, Color.WHITE, true).apply {
+                            gravity = Gravity.CENTER
+                            typeface = android.graphics.Typeface.create("monospace", android.graphics.Typeface.BOLD)
+                        }, FrameLayout.LayoutParams(dp(30), dp(24), Gravity.CENTER))
                     }, LinearLayout.LayoutParams(dp(36), dp(36)).apply { marginEnd = dp(10) })
-                    addView(Ui.label(this@MainActivity, "MemeMic", 28f, Ui.TEXT, true))
+                    addView(Ui.label(this@MainActivity, "KNOX'S MIC'X", 23f, Ui.TEXT, true).apply {
+                        letterSpacing = 0.055f
+                        typeface = android.graphics.Typeface.create("monospace", android.graphics.Typeface.BOLD)
+                    })
                 })
-                addView(Ui.label(this@MainActivity, "Memes straight into your game mic", 13f, Ui.MUTED), lpMW(6))
+                addView(Ui.label(this@MainActivity, "> SYSTEM ONLINE  //  AUDIO ENGINE READY", 10.5f, Ui.ACCENT2, true).apply {
+                    typeface = android.graphics.Typeface.create("monospace", android.graphics.Typeface.BOLD)
+                    letterSpacing = 0.035f
+                }, lpMW(6))
             }, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
             addView(shizukuChip)
         })
@@ -285,7 +294,7 @@ class MainActivity : Activity() {
             switchRow("Floating meme panel", "Bubble over the game to fire memes", Prefs.overlay(this)) { on ->
                 Prefs.setOverlay(this, on)
                 if (on && !Settings.canDrawOverlays(this)) {
-                    toast("Allow \"Display over other apps\" for MemeMic, then come back")
+                    toast("Allow \"Display over other apps\" for Knox's Mic'X, then come back")
                     startActivity(Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, Uri.parse("package:$packageName")))
                 }
                 BoardService.refresh(this)
@@ -384,7 +393,7 @@ class MainActivity : Activity() {
                 }
             }
             Engine.ShizukuState.NO_PERMISSION -> {
-                shizukuText.text = "Shizuku is running, but MemeMic needs permission to use it."
+                shizukuText.text = "Shizuku is running, but Knox's Mic'X needs permission to use it."
                 shizukuBtn.text = "Grant permission"
                 shizukuBtn.setOnClickListener { Engine.requestPermission() }
             }
@@ -435,7 +444,7 @@ class MainActivity : Activity() {
             if (err != null) { setStatus(Ui.RED, "Couldn't start", err, false); return@start }
             startForegroundService(Intent(this, BoardService::class.java))
             if (Prefs.overlay(this) && !Settings.canDrawOverlays(this))
-                toast("Floating panel is off: allow \"Display over other apps\" for MemeMic")
+                toast("Floating panel is off: allow \"Display over other apps\" for Knox's Mic'X")
             refreshLive()
         }
     }
@@ -627,7 +636,7 @@ class MainActivity : Activity() {
                     }
                 }.getOrNull()?.substringBeforeLast('.') ?: "Sound"
                 runCatching { SoundStore.addUri(this, u, name) }.onSuccess { ok++ }.onFailure {
-                    android.util.Log.e("MemeMic", "import failed: $u", it)
+                    android.util.Log.e("Knox's Mic'X", "import failed: $u", it)
                     errs += "$name: ${it.message ?: it.javaClass.simpleName}"
                 }
             }
@@ -645,13 +654,13 @@ class MainActivity : Activity() {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults)
         if (requestCode == REQ_MIC) {
             if (grantResults.firstOrNull() == PackageManager.PERMISSION_GRANTED) recordDialog()
-            else toast("MemeMic needs microphone access to record clips")
+            else toast("Knox's Mic'X needs microphone access to record clips")
         }
     }
 
     @android.annotation.SuppressLint("MissingPermission")
     private fun recordDialog() {
-        if (Engine.live) { toast("Press Stop first: MemeMic is using the mic for the game right now"); return }
+        if (Engine.live) { toast("Press Stop first: Knox's Mic'X is using the mic for the game right now"); return }
         if (checkSelfPermission(Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) {
             requestPermissions(arrayOf(Manifest.permission.RECORD_AUDIO), REQ_MIC); return
         }
