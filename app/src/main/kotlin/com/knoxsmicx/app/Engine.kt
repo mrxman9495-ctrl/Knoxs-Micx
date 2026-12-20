@@ -133,6 +133,8 @@ object Engine {
     fun play(ctx: Context, sound: SoundStore.Sound, done: ((String?) -> Unit)? = null) {
         if (!live) { done?.invoke("Press Start first"); return }
         io.execute {
+            // Clear any previous local monitor before starting another clip.
+            stopMonitors()
             val err = runCatching {
                 val pcm = SoundStore.pcmFile(ctx, sound)
                 val samples = (pcm.length() / 2).toInt()
