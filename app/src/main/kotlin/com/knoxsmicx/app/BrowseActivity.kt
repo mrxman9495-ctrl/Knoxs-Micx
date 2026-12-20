@@ -403,8 +403,8 @@ class BrowseActivity : Activity() {
             h.name.text = f.name
             h.sub.visibility = View.VISIBLE
             h.sub.text = when {
-                f.url in added -> "✓ Added to MemeMic"
-                inLib -> "✓ Already in MemeMic"
+                f.url in added -> "✓ Added to Knox's Mic'X"
+                inLib -> "✓ Already in Knox's Mic'X"
                 f.url in failed -> "⚠ Download failed: tap to retry"
                 else -> ""
             }
