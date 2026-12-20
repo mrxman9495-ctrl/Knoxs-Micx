@@ -85,8 +85,8 @@ class MainActivity : Activity() {
 
     private fun card(vararg v: View) = LinearLayout(this).apply {
         orientation = LinearLayout.VERTICAL
-        setPadding(dp(16), dp(16), dp(16), dp(16))
-        background = Ui.rounded(Ui.SURFACE, dpf(20), Ui.STROKE, dp(1))
+        setPadding(dp(13), dp(13), dp(13), dp(13))
+        background = Ui.rounded(Ui.SURFACE, dpf(7), Ui.STROKE, dp(1))
         v.forEach { addView(it) }
     }
 
@@ -96,14 +96,14 @@ class MainActivity : Activity() {
     private fun pill(text: String, primary: Boolean, height: Int = 40, onClick: () -> Unit) = Ui.label(this, text, 14f, Color.WHITE, true).apply {
         gravity = Gravity.CENTER
         setPadding(dp(16), 0, dp(16), 0)
-        val bgd: Drawable = if (primary) Ui.gradient(Ui.ACCENT1, Ui.ACCENT2, dpf(height / 2), GradientDrawable.Orientation.LEFT_RIGHT)
-            else Ui.rounded(Ui.SURFACE2, dpf(height / 2), Ui.STROKE, dp(1))
+        val bgd: Drawable = if (primary) Ui.gradient(Ui.ACCENT1, Ui.ACCENT2, dpf(5), GradientDrawable.Orientation.LEFT_RIGHT)
+            else Ui.rounded(Ui.SURFACE2, dpf(5), Ui.STROKE, dp(1))
         background = Ui.pressable(bgd, dpf(height / 2))
         minHeight = dp(height)
         setOnClickListener { onClick() }
     }
 
-    private fun sectionTitle(t: String) = Ui.label(this, t.uppercase(), 11f, Ui.MUTED, true).apply { letterSpacing = 0.12f }
+    private fun sectionTitle(t: String) = Ui.label(this, "> ${t.uppercase()}", 11f, Ui.GREEN, true).apply { letterSpacing = 0.08f; typeface = android.graphics.Typeface.MONOSPACE }
 
     private fun tintSeek(s: SeekBar) = s.apply {
         progressTintList = ColorStateList.valueOf(Ui.ACCENT1)
@@ -213,7 +213,7 @@ class MainActivity : Activity() {
                         typeface = android.graphics.Typeface.create("monospace", android.graphics.Typeface.BOLD)
                     })
                 })
-                addView(Ui.label(this@MainActivity, "> SYSTEM ONLINE  //  AUDIO ENGINE READY", 10.5f, Ui.ACCENT2, true).apply {
+                addView(Ui.label(this@MainActivity, "OPERATOR // KX-0451  •  AUDIO UPLINK READY", 10.5f, Ui.ACCENT2, true).apply {
                     typeface = android.graphics.Typeface.create("monospace", android.graphics.Typeface.BOLD)
                     letterSpacing = 0.035f
                 }, lpMW(6))
@@ -234,7 +234,7 @@ class MainActivity : Activity() {
         targetName = Ui.label(this, "", 18f, Ui.TEXT, true)
         val change = Ui.label(this, "Change", 13f, Ui.TEXT, true).apply {
             gravity = Gravity.CENTER; setPadding(dp(14), dp(8), dp(14), dp(8))
-            background = Ui.pressable(Ui.rounded(Ui.SURFACE2, dpf(16), Ui.STROKE, dp(1)), dpf(16))
+            background = Ui.pressable(Ui.rounded(Ui.SURFACE2, dpf(5), Ui.STROKE, dp(1)), dpf(5))
             setOnClickListener { pickTarget() }
         }
         val targetRow = LinearLayout(this).apply {
@@ -272,7 +272,7 @@ class MainActivity : Activity() {
             statusDetail.apply { layoutParams = lpMW(6) },
             meterRow.apply { layoutParams = lpMW(12) }
         ).apply {
-            background = Ui.rounded(Ui.SURFACE, dpf(22), 0x33FF6A3D, dp(1))
+            background = Ui.rounded(Ui.SURFACE, dpf(7), Ui.GREEN, dp(1))
         }
         content.addView(hero, lpMW(16))
 
