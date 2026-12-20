@@ -17,12 +17,12 @@ import java.util.concurrent.Executors
  * All binder calls run on [io]; callbacks come back on the main thread.
  */
 object Engine {
-    private const val TAG = "MemeMic"
+    private const val TAG = "KnoxsMicX"
     private const val PERM_REQ = 4242
 
     enum class ShizukuState { NOT_RUNNING, NO_PERMISSION, READY }
 
-    val io = Executors.newSingleThreadExecutor { Thread(it, "mememic-io") }
+    val io = Executors.newSingleThreadExecutor { Thread(it, "knoxsmicx-io") }
     private val main = Handler(Looper.getMainLooper())
 
     @Volatile private var binder: IBinder? = null
