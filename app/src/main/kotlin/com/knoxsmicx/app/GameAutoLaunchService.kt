@@ -13,10 +13,12 @@ import android.widget.Toast
 class GameAutoLaunchService : AccessibilityService() {
     @Volatile private var autoStarted = false
     @Volatile private var starting = false
+    @Volatile private var foregroundPackage = ""
 
     override fun onAccessibilityEvent(event: AccessibilityEvent?) {
         if (!Prefs.autoLaunch(this) || event == null) return
         val pkg = event.packageName?.toString() ?: return
+        foregroundPackage = pkg
         val target = Prefs.target(this)
 
         if (pkg == target) {
@@ -35,9 +37,11 @@ class GameAutoLaunchService : AccessibilityService() {
                 Prefs.echoCancel(this)
             ) { err ->
                 starting = false
-                if (err == null && Prefs.autoLaunch(this)) {
+                if (err == null && Prefs.autoLaunch(this) && foregroundPackage == target) {
                     autoStarted = true
                     runCatching { startForegroundService(Intent(this, BoardService::class.java)) }
+                } else if (err == null) {
+                    Engine.stop(this)
                 } else if (err != null) {
                     Toast.makeText(this, "Auto launch failed: $err. Open Knox MicX and check Shizuku.", Toast.LENGTH_LONG).show()
                 }
