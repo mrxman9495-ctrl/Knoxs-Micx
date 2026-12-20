@@ -171,13 +171,15 @@ class BoardService : Service() {
     /** One tap on a meme: play it, or stop it if it's already playing. Shared by the panel and quick buttons. */
     /** Only one sound may be active across the floating panel and quick buttons. */
     private var activeSoundId: String? = null
+    private var activeSoundUntil = 0L
 
     private fun fire(s: SoundStore.Sound, r: Ui.Row) {
-        if (activeSoundId == s.id && r.isPlaying) {
+        if (activeSoundId == s.id && android.os.SystemClock.elapsedRealtime() < activeSoundUntil) {
             Engine.stopSound(s.id)
             rows.forEach { it.stop() }
             quickRows.forEach { it.stop() }
             activeSoundId = null
+            activeSoundUntil = 0L
             return
         }
 
@@ -186,10 +188,12 @@ class BoardService : Service() {
         quickRows.forEach { it.stop() }
         activeSoundId = s.id
         val ms = SoundStore.durationMs(this, s)
+        activeSoundUntil = android.os.SystemClock.elapsedRealtime() + ms
         Engine.play(this, s) { err ->
             if (activeSoundId != s.id) return@play
             if (err != null) {
                 activeSoundId = null
+                activeSoundUntil = 0L
                 Toast.makeText(this, err, Toast.LENGTH_SHORT).show()
             } else {
                 r.playing(ms)
@@ -271,6 +275,7 @@ class BoardService : Service() {
 
     private fun stopAll() {
         activeSoundId = null
+        activeSoundUntil = 0L
         Engine.stopSounds()
         rows.forEach { it.stop() }
         quickRows.forEach { it.stop() }
