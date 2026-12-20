@@ -25,7 +25,7 @@ object Downloader {
     /** Pages like myinstants: <button onclick="play('/media/sounds/x.mp3', …)" title="Play Nice Name sound"> */
     private val PLAY_TITLED = Regex("""play\(\s*['"]([^'"]+?\.(?:mp3|wav|ogg|m4a|aac|opus))['"][^>]*?title="Play (.+?)(?: sound)?"""", RegexOption.IGNORE_CASE)
     private val NAME_KEYS = listOf("name", "title", "label", "text", "caption", "description")
-    private const val UA = "Mozilla/5.0 (Linux; Android) MemeMic/1.0"
+    private const val UA = "Mozilla/5.0 (Linux; Android) KnoxsMicX/1.0"
     private const val MAX_PAGE = 8 * 1024 * 1024
     private const val MAX_FILE = 15 * 1024 * 1024
 
