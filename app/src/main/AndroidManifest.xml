@@ -41,6 +41,19 @@
             android:windowSoftInputMode="adjustResize|stateHidden" />
 
         <service
+            android:name=".GameAutoLaunchService"
+            android:label="Knox MicX Game Auto Launch"
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.accessibilityservice.AccessibilityService" />
+            </intent-filter>
+            <meta-data
+                android:name="android.accessibilityservice"
+                android:resource="@xml/knox_game_accessibility" />
+        </service>
+
+        <service
             android:name=".BoardService"
             android:exported="false"
             android:foregroundServiceType="specialUse">
