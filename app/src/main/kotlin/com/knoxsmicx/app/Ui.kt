@@ -24,15 +24,15 @@ import android.widget.TextView
 
 /** Shared look for the app screen and the in-game panel: dark "gaming" theme with gradient tiles. */
 object Ui {
-    const val BG = 0xFF0E1015.toInt()
-    const val SURFACE = 0xFF171A21.toInt()
-    const val SURFACE2 = 0xFF20242D.toInt()
-    const val STROKE = 0xFF2A2F3A.toInt()
+    const val BG = 0xFF070B12.toInt()
+    const val SURFACE = 0xFF0D1420.toInt()
+    const val SURFACE2 = 0xFF121E2D.toInt()
+    const val STROKE = 0xFF20364B.toInt()
     const val TEXT = 0xFFF3F5F9.toInt()
-    const val MUTED = 0xFF98A1B2.toInt()
-    const val ACCENT1 = 0xFFFF6A3D.toInt()
-    const val ACCENT2 = 0xFFFF2E7E.toInt()
-    const val GREEN = 0xFF2ED47A.toInt()
+    const val MUTED = 0xFF8198AD.toInt()
+    const val ACCENT1 = 0xFF087CFF.toInt()
+    const val ACCENT2 = 0xFF00E5FF.toInt()
+    const val GREEN = 0xFF00E5A8.toInt()
     const val RED = 0xFFFF4D5E.toInt()
     const val AMBER = 0xFFFFB020.toInt()
 
