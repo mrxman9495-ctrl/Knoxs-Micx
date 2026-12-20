@@ -270,6 +270,7 @@ class BoardService : Service() {
     }
 
     private fun stopAll() {
+        activeSoundId = null
         Engine.stopSounds()
         rows.forEach { it.stop() }
         quickRows.forEach { it.stop() }
