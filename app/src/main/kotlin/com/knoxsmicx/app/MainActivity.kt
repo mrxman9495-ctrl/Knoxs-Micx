@@ -66,6 +66,7 @@ class MainActivity : Activity() {
 
     private var preview: AudioTrack? = null
     private var previewSoundId: String? = null
+    private var previewEndAt = 0L
     private var resumed = false
 
     private val onLive: () -> Unit = { refreshLive() }
@@ -592,13 +593,14 @@ class MainActivity : Activity() {
 
     private fun stopPreview() {
         previewSoundId = null
+        previewEndAt = 0L
         runCatching { preview?.stop(); preview?.release() }
         preview = null
     }
 
     /** Toggle local preview: tap once to play, tap the same sound again to stop. */
     private fun togglePreviewSound(s: SoundStore.Sound, tile: Ui.Tile, ms: Long) {
-        if (previewSoundId == s.id) {
+        if (previewSoundId == s.id && android.os.SystemClock.uptimeMillis() < previewEndAt) {
             stopPreview()
             tiles.forEach { it.stop() }
             return
@@ -606,6 +608,7 @@ class MainActivity : Activity() {
         stopPreview()
         tiles.forEach { it.stop() }
         previewSound(s)
+        previewEndAt = android.os.SystemClock.uptimeMillis() + ms
         tile.playing(ms)
     }
 
