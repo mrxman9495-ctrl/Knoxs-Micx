@@ -67,17 +67,17 @@ jobs:
             ./gradlew assembleRelease --no-daemon
           fi
           mkdir -p out
-          cp app/build/outputs/apk/release/app-release.apk "out/MemeMic-${TAG}.apk"
-          sha256sum "out/MemeMic-${TAG}.apk" | tee out/SHA256.txt
+          cp app/build/outputs/apk/release/app-release.apk "out/Knoxs-MicX-${TAG}.apk"
+          sha256sum "out/Knoxs-MicX-${TAG}.apk" | tee out/SHA256.txt
 
       - name: Write release notes
         run: |
           SHA=$(cut -d' ' -f1 out/SHA256.txt)
           cat > out/notes.md <<NOTES
           ## 📥 Install
-          1. Download **MemeMic-${TAG}.apk** below and install it.
+          1. Download **Knoxs-MicX-${TAG}.apk** below and install it.
           2. Start [Shizuku](https://shizuku.rikka.app/download/) (Wireless debugging on Android 11+, or ADB).
-          3. Open MemeMic → **Grant permission** → allow **Display over other apps**.
+          3. Open Knoxs-MicX → **Grant permission** → allow **Display over other apps**.
           4. Pick your game → **▶ Start** → turn the in-game mic on (off and on once if it was already on).
 
           Needs Android 10+. No root. See the [README](https://github.com/${GITHUB_REPOSITORY}#readme) for help.
@@ -92,8 +92,8 @@ jobs:
           PRE=""
           [ "${{ steps.signing.outputs.signed }}" = "true" ] || PRE="--prerelease"
           if gh release view "$TAG" >/dev/null 2>&1; then
-            gh release upload "$TAG" "out/MemeMic-${TAG}.apk" --clobber
+            gh release upload "$TAG" "out/Knoxs-MicX-${TAG}.apk" --clobber
           else
-            gh release create "$TAG" "out/MemeMic-${TAG}.apk" --title "MemeMic ${TAG}" \
+            gh release create "$TAG" "out/Knoxs-MicX-${TAG}.apk" --title "Knoxs-MicX ${TAG}" \
               --notes-file out/notes.md --generate-notes $PRE
           fi
