@@ -22,6 +22,10 @@ object Prefs {
     fun overlay(ctx: Context) = p(ctx).getBoolean("overlay", true)
     fun setOverlay(ctx: Context, v: Boolean) = p(ctx).edit().putBoolean("overlay", v).apply()
 
+    /** Start the soundboard automatically when the selected game opens (Accessibility required). */
+    fun autoLaunch(ctx: Context) = p(ctx).getBoolean("autoLaunch", false)
+    fun setAutoLaunch(ctx: Context, v: Boolean) = p(ctx).edit().putBoolean("autoLaunch", v).apply()
+
     /** "Memes in your ear": how loud you hear your own memes (0 = off) */
     fun monitorVol(ctx: Context) = p(ctx).getInt("monitorVol", 30)
     fun setMonitorVol(ctx: Context, v: Int) = p(ctx).edit().putInt("monitorVol", v).apply()
