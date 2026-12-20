@@ -65,6 +65,7 @@ class MainActivity : Activity() {
     private val tiles = ArrayList<Ui.Tile>()
 
     private var preview: AudioTrack? = null
+    private var previewSoundId: String? = null
     private var resumed = false
 
     private val onLive: () -> Unit = { refreshLive() }
@@ -541,7 +542,7 @@ class MainActivity : Activity() {
             tile.addView(Ui.label(this, "▶", 11f, Color.WHITE, true).apply {
                 gravity = Gravity.CENTER
                 background = Ui.pressable(GradientDrawable().apply { shape = GradientDrawable.OVAL; setColor(0x40000000) }, dpf(14))
-                setOnClickListener { previewSound(s); tile.playing(ms) }
+                setOnClickListener { togglePreviewSound(s, tile, ms) }
             }, FrameLayout.LayoutParams(dp(28), dp(28), Gravity.BOTTOM or Gravity.END).apply { setMargins(0, 0, dp(6), dp(6)) })
             // ☆ / ★ favourite (favourites go to the top and become quick buttons in game)
             tile.addView(Ui.label(this, if (s.fav) "★" else "☆", 16f, if (s.fav) 0xFFFFD54A.toInt() else 0xCCFFFFFF.toInt(), true).apply {
@@ -565,7 +566,7 @@ class MainActivity : Activity() {
     private fun sendOrPreview(s: SoundStore.Sound, tile: Ui.Tile) {
         val ms = SoundStore.durationMs(this, s)
         if (tile.isPlaying) { tile.stop(); stopPreview(); Engine.stopSound(s.id); return }
-        if (!Engine.live) { previewSound(s); tile.playing(ms); return }
+        if (!Engine.live) { togglePreviewSound(s, tile, ms); return }
         Engine.play(this, s) { err -> if (err != null) toast(err) else tile.playing(ms) }
     }
 
@@ -589,15 +590,38 @@ class MainActivity : Activity() {
         }.show()
     }
 
-    private fun stopPreview() { runCatching { preview?.stop(); preview?.release() }; preview = null }
+    private fun stopPreview() {
+        previewSoundId = null
+        runCatching { preview?.stop(); preview?.release() }
+        preview = null
+    }
 
-    /** Play a sound locally (only you hear it) */
-    private fun previewSound(s: SoundStore.Sound) {
+    /** Toggle local preview: tap once to play, tap the same sound again to stop. */
+    private fun togglePreviewSound(s: SoundStore.Sound, tile: Ui.Tile, ms: Long) {
+        if (previewSoundId == s.id) {
+            stopPreview()
+            tiles.forEach { it.stop() }
+            return
+        }
         stopPreview()
+        tiles.forEach { it.stop() }
+        previewSound(s)
+        tile.playing(ms)
+    }
+
+    /** Play a sound locally (only you hear it). */
+    private fun previewSound(s: SoundStore.Sound) {
+        previewSoundId = s.id
+        val requestedId = s.id
         bg.execute {
-            val bytes = runCatching { SoundStore.pcmFile(this, s).readBytes() }.getOrNull() ?: return@execute
+            val bytes = runCatching { SoundStore.pcmFile(this, s).readBytes() }.getOrNull()
+            if (bytes == null) {
+                main.post { if (previewSoundId == requestedId) previewSoundId = null }
+                return@execute
+            }
             val pcm = ShortArray(bytes.size / 2).also { ByteBuffer.wrap(bytes).order(ByteOrder.LITTLE_ENDIAN).asShortBuffer().get(it) }
             main.post {
+                if (previewSoundId != requestedId) return@post
                 val t = AudioTrack.Builder()
                     .setAudioAttributes(AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_MEDIA).build())
                     .setAudioFormat(AudioFormat.Builder().setSampleRate(ShellService.SR).setChannelMask(AudioFormat.CHANNEL_OUT_MONO).setEncoding(AudioFormat.ENCODING_PCM_16BIT).build())
