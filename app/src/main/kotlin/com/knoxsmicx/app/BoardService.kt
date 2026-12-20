@@ -139,7 +139,10 @@ class BoardService : Service() {
                 shape = GradientDrawable.OVAL; setStroke(dp(2), 0x55FFFFFF)
             }
             elevation = dp(6).toFloat()
-            addView(Ui.label(this@BoardService, "KX", 18f, Color.WHITE, true).apply { gravity = Gravity.CENTER; typeface = android.graphics.Typeface.create("monospace", android.graphics.Typeface.BOLD) }, android.widget.FrameLayout.LayoutParams(dp(30), dp(30), Gravity.CENTER))
+            addView(android.widget.ImageView(this@BoardService).apply {
+                setImageResource(R.drawable.ic_knox_mark)
+                scaleType = android.widget.ImageView.ScaleType.FIT_CENTER
+            }, android.widget.FrameLayout.LayoutParams(dp(34), dp(34), Gravity.CENTER))
             alpha = 0.9f
         }
         win.addView(core, android.widget.FrameLayout.LayoutParams(dp(BUBBLE), dp(BUBBLE), Gravity.CENTER))
@@ -319,7 +322,7 @@ class BoardService : Service() {
         val panel = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             setPadding(pad, pad, pad, pad)
-            background = Ui.rounded(0xF507101D.toInt(), sdp(16).toFloat(), 0xAA00BFFF.toInt(), dp(1))
+            background = Ui.rounded(0xF503100B.toInt(), sdp(5).toFloat(), Ui.GREEN, dp(1))
             addView(header, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, headH))
             addView(ScrollView(this@BoardService).apply {
                 addView(list); isVerticalFadingEdgeEnabled = true; setFadingEdgeLength(sdp(18))
