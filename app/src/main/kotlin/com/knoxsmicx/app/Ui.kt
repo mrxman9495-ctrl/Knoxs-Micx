@@ -26,27 +26,27 @@ import android.widget.TextView
 
 /** Shared look for the app screen and the in-game panel: dark "gaming" theme with gradient tiles. */
 object Ui {
-    const val BG = 0xFF020A07.toInt()
-    const val SURFACE = 0xFF06150F.toInt()
-    const val SURFACE2 = 0xFF0A2118.toInt()
-    const val STROKE = 0xFF126344.toInt()
-    const val TEXT = 0xFFB8FFE1.toInt()
-    const val MUTED = 0xFF4F9D7C.toInt()
-    const val ACCENT1 = 0xFF00A86B.toInt()
-    const val ACCENT2 = 0xFF00FFD0.toInt()
-    const val GREEN = 0xFF00F5A0.toInt()
-    const val RED = 0xFFFF4268.toInt()
+    const val BG = 0xFF050B09.toInt()
+    const val SURFACE = 0xE6071510.toInt()
+    const val SURFACE2 = 0xFF091B14.toInt()
+    const val STROKE = 0xFF0E6B47.toInt()
+    const val TEXT = 0xFFE6FFF4.toInt()
+    const val MUTED = 0xFF7AA393.toInt()
+    const val ACCENT1 = 0xFF087A50.toInt()
+    const val ACCENT2 = 0xFF19F59B.toInt()
+    const val GREEN = 0xFF19F59B.toInt()
+    const val RED = 0xFFFF3B5C.toInt()
     const val AMBER = 0xFFFFB347.toInt()
 
     /** Tactical HUD grid background, drawn locally without an image asset. */
     class GridBackground(ctx: Context) : Drawable() {
         private val density = ctx.resources.displayMetrics.density
         private val base = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = BG }
-        private val grid = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = 0x24108A60; strokeWidth = maxOf(1f, density * 0.6f) }
+        private val grid = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = 0x3019F59B; strokeWidth = maxOf(1f, density * 0.6f) }
         override fun draw(canvas: Canvas) {
             val b = bounds
             canvas.drawRect(b, base)
-            val step = 28f * density
+            val step = 30f * density
             var x = b.left.toFloat()
             while (x <= b.right) { canvas.drawLine(x, b.top.toFloat(), x, b.bottom.toFloat(), grid); x += step }
             var y = b.top.toFloat()
@@ -59,14 +59,14 @@ object Ui {
 
     /** Gradient pairs for meme tiles */
     private val TILE = arrayOf(
-        intArrayOf(0xFF00A86B.toInt(), 0xFF00FFD0.toInt()),
-        intArrayOf(0xFF087A50.toInt(), 0xFF00C995.toInt()),
-        intArrayOf(0xFF00B889.toInt(), 0xFF126344.toInt()),
-        intArrayOf(0xFFFF4268.toInt(), 0xFF8B243E.toInt()),
-        intArrayOf(0xFF00D7A0.toInt(), 0xFF087A50.toInt()),
-        intArrayOf(0xFF00A6A0.toInt(), 0xFF00FFD0.toInt()),
-        intArrayOf(0xFFB56B22.toInt(), 0xFFFFB347.toInt()),
-        intArrayOf(0xFF126344.toInt(), 0xFF00A86B.toInt()),
+        intArrayOf(0xFF0B3828.toInt(), 0xFF0E6B47.toInt()),
+        intArrayOf(0xFF092A20.toInt(), 0xFF126344.toInt()),
+        intArrayOf(0xFF10392A.toInt(), 0xFF087A50.toInt()),
+        intArrayOf(0xFF35101B.toInt(), 0xFF8B243E.toInt()),
+        intArrayOf(0xFF0A3326.toInt(), 0xFF087A50.toInt()),
+        intArrayOf(0xFF082B2B.toInt(), 0xFF087A70.toInt()),
+        intArrayOf(0xFF342516.toInt(), 0xFF765024.toInt()),
+        intArrayOf(0xFF09251B.toInt(), 0xFF126344.toInt()),
     )
 
     /** Same sound -> same colors everywhere (based on its id) */
@@ -106,7 +106,7 @@ object Ui {
 
         init {
             val c = tileColors(id)
-            bg = gradient(c[0], c[1], radius)
+            bg = gradient(c[0], c[1], radius).apply { setStroke(strokeW, STROKE) }
             val layers = LayerDrawable(arrayOf(bg, clip))
             background = pressable(layers, radius)
             clipToOutline = true
@@ -114,7 +114,7 @@ object Ui {
                 gravity = Gravity.CENTER
                 maxLines = 2
                 ellipsize = android.text.TextUtils.TruncateAt.END
-                setShadowLayer(dp(ctx, 3f), 0f, dp(ctx, 1f), 0x66000000)
+                setShadowLayer(dp(ctx, 3f), 0f, dp(ctx, 1f), 0x99000000)
             }
             addView(title, LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.MATCH_PARENT).apply {
                 val p = dpi(ctx, 8f)
