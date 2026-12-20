@@ -315,7 +315,7 @@ class BrowseActivity : Activity() {
         val mp = MediaPlayer(); player = mp
         runCatching {
             mp.setAudioAttributes(AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_MEDIA).build())
-            mp.setDataSource(this, Uri.parse(f.url), mapOf("User-Agent" to "Mozilla/5.0 (Linux; Android) MemeMic/1.0"))
+            mp.setDataSource(this, Uri.parse(f.url), mapOf("User-Agent" to "Mozilla/5.0 (Linux; Android) KnoxsMicX/1.0"))
             mp.setOnPreparedListener { if (player === mp) it.start() }
             mp.setOnCompletionListener { if (player === mp) stopPlayer() }
             mp.setOnErrorListener { _, _, _ -> if (player === mp) { toast("Couldn't play that one"); stopPlayer() }; true }
@@ -343,7 +343,7 @@ class BrowseActivity : Activity() {
                 main.post { barText.text = "${i + 1} / ${todo.size}  ${f.name}" }
                 runCatching { Downloader.download(this, f) }
                     .onSuccess { ok++; main.post { added += f.url; have += f.name.lowercase(); picked.remove(f.url); notifyUrl(f.url) } }
-                    .onFailure { e -> android.util.Log.e("MemeMic", "download failed: ${f.url}", e); main.post { failed += f.url; notifyUrl(f.url) } }
+                    .onFailure { e -> android.util.Log.e("KnoxsMicX", "download failed: ${f.url}", e); main.post { failed += f.url; notifyUrl(f.url) } }
             }
             main.post {
                 downloading = false
